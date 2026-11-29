@@ -32,7 +32,7 @@ From the commits since the last tag (`git log $(git describe --tags --abbrev=0).
 - at least one `feat:` → minor
 - otherwise → patch
 
-The first version is `1.0.0`. Before releasing, state which version you propose and why, and wait
+With no tag yet (`git describe` fails), this is the first release: `1.0.0`. Before releasing, state which version you propose and why, and wait
 for confirmation.
 
 ## Environment variables
