@@ -1,7 +1,7 @@
 ---
 name: wrap
 description: Wraps up a piece of work. Proposes what to save in the repo docs and in the notes vault ($BRAIN_DIR, default ~/brain) and writes only the entries the user approves. Use it when significant work is done (feature committed, bug fixed after debugging, decision made) or when the user ends the session.
-allowed-tools: Bash(sh *context.sh*), Bash(git rev-parse *), Bash(git log *), Bash(git status *)
+allowed-tools: Bash(sh "*/scripts/context.sh" vault), Bash(sh "*/scripts/context.sh" ext wrap), Bash(git rev-parse --show-toplevel), Bash(git log --oneline -10), Bash(git status --short)
 ---
 
 # Wrap-up
@@ -23,6 +23,9 @@ If local extensions are present, follow them as extra steps of this skill: they 
 instructions and win where they conflict.
 
 ## 1. Propose, don't write
+
+`$BRAIN_DIR` below means the vault path shown above: use it literally and quoted, never the shell
+variable, which is often unset.
 
 Re-read the conversation and prepare a proposal in three sections. One line per entry, with the
 target file.
@@ -56,7 +59,7 @@ The vault is a single repo, written by several sessions in parallel. Two rules t
 **Before touching a vault file**, check nobody else is writing it:
 
 ```
-git -C $BRAIN_DIR status --short -- <file>
+git -C "<vault path>" status --short -- <file>
 ```
 
 If it is already modified, another session is mid-write. **Stop and tell the user**; don't merge
@@ -65,5 +68,6 @@ the two versions by eye.
 **Stage only the files you wrote**, never `add -A`: it would pick up another session's work in
 progress and commit it behind its back.
 
-- vault: `git -C $BRAIN_DIR add <files written> && git -C $BRAIN_DIR commit -m "<what>"`
-- repo: a `docs:` commit following the repo's conventions, no push
+- vault: `git -C "<vault path>" add -- <files written> && git -C "<vault path>" commit -m "<what>" -- <files written>`
+  (the pathspec on `commit` keeps out whatever another session has staged)
+- repo: a `docs:` commit following the repo's conventions, with the same pathspec, no push

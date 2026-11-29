@@ -1,7 +1,7 @@
 ---
 name: brief
 description: Read-only briefing on the current repo (where we left off, what is open, next step). Use it when the user wants to resume work ("let's pick up", "where were we", "what's the status").
-allowed-tools: Bash(sh *context.sh*), Bash(git rev-parse *), Bash(git log *), Bash(git status *), Bash(gh issue list *)
+allowed-tools: Bash(sh "*/scripts/context.sh" vault), Bash(sh "*/scripts/context.sh" ext brief), Bash(git rev-parse --show-toplevel), Bash(git log --oneline -10), Bash(git status --short), Bash(gh issue list --state open --limit 10)
 ---
 
 # Session brief
@@ -26,6 +26,9 @@ If local extensions are present, follow them as extra steps of this skill: they 
 instructions and win where they conflict.
 
 ## What to do
+
+`$BRAIN_DIR` below means the vault path shown above: use it literally and quoted, never the shell
+variable, which is often unset.
 
 Read-only: don't modify any file.
 
