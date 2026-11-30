@@ -14,7 +14,7 @@ conventions, automatic type checking, and skills to resume and wrap up work.
 
 | | What it does |
 |---|---|
-| `Stop` hook | at the end of each turn runs the `typecheck` script from `package.json` and ESLint on changed `.ts/.tsx` files; on failure Claude fixes the errors before stopping (at most 3 times in a row). Does nothing in projects without a `typecheck` script. Package manager detected from the lockfile. |
+| `Stop` hook | at the end of each turn runs the `typecheck` script from `package.json` and ESLint on changed `.ts/.tsx` files; on failure Claude fixes the errors before stopping (at most 3 times in a row). Only files changed during the session count, and typecheck errors block only when they name one of them. Does nothing in projects without a `typecheck` script. Package manager detected from the lockfile. |
 | `/workflow:conventions` | gitflow, Conventional Commits, semver from commits, `.env.example`, worktrees |
 | `/workflow:sonar-setup` | local SonarQube in a JS/TS project, and reading the results |
 | `/workflow:brief` | where we left off in the current repo, what's open, next step |

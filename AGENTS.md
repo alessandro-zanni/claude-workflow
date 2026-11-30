@@ -23,10 +23,13 @@ claude plugin validate .
 
 ## Releases
 
-Gitflow: `feat/`/`fix/` from `develop`, back to `develop`. Release = merge `develop` into `main`,
-set `version` in `plugins/workflow/.claude-plugin/plugin.json` in the release commit, tag
-`vX.Y.Z`, push `main` with the tag, bring `main` back into `develop`. Users install from `main`, so
-nothing on `develop` reaches them until a release.
+No `develop` (an exception to gitflow): there is no staging, and users install from `main`, so
+merging into `main` is the release. `feat/`/`fix/` branch off `main`; test them with
+`claude --plugin-dir plugins/workflow` before merging. To release: merge the branch (or several
+together) into `main` with `--no-ff`, then a commit that sets `version` in
+`plugins/workflow/.claude-plugin/plugin.json` (semver from the commits since the last tag), tag
+`vX.Y.Z`, push `main` with the tag, delete the merged branches locally and remotely. Every merge
+that touches `plugins/` gets a new version, so installed copies pick up the change.
 
 After a release, update the local install:
 
